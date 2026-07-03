@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muqadis Kanwal — Chemistry & Biology Tutor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-deep:#0f5257;
+    --teal-ink:#0b3b3f;
+    --coral:#ff6b4a;
+    --amber:#f2a444;
+    --mint:#dcefe3;
+    --paper:#fbf5ea;
+    --charcoal:#22303c;
+    --line:rgba(15,82,87,0.18);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:
+      radial-gradient(circle at 8px 8px, rgba(15,82,87,0.07) 1.5px, transparent 1.6px),
+      var(--paper);
+    background-size: 34px 34px;
+    color:var(--charcoal);
+    font-family:'Work Sans', sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  @keyframes drift{
+    0%{ transform:translate(0,0) rotate(0deg);}
+    50%{ transform:translate(14px,-18px) rotate(6deg);}
+    100%{ transform:translate(0,0) rotate(0deg);}
+  }
+  @keyframes drift-rev{
+    0%{ transform:translate(0,0) rotate(0deg);}
+    50%{ transform:translate(-16px,16px) rotate(-5deg);}
+    100%{ transform:translate(0,0) rotate(0deg);}
+  }
+  @keyframes meshshift{
+    0%,100%{ background-position: 0% 0%, 100% 0%, 50% 100%;}
+    50%{ background-position: 20% 10%, 80% 20%, 40% 90%;}
+  }
+  h1,h2,h3{ font-family:'Fraunces', serif; font-weight:700; color:var(--teal-ink); letter-spacing:-0.01em;}
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--coral);
+    font-weight:700;
+  }
+  a{color:inherit;}
+  .wrap{ max-width:1080px; margin:0 auto; padding:0 28px;}
+  section{ padding:96px 0; position:relative;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(251,245,234,0.88);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{ display:flex; align-items:center; justify-content:space-between; padding:16px 28px;}
+  .brand{ font-family:'Fraunces', serif; font-weight:700; font-size:1.15rem; color:var(--teal-ink);}
+  .brand span{ color:var(--coral);}
+  nav ul{ list-style:none; display:flex; gap:28px;}
+  nav a{ text-decoration:none; font-size:0.92rem; font-weight:500; color:var(--teal-ink); transition:color 0.2s;}
+  nav a:hover, nav a:focus-visible{ color:var(--coral);}
+  .nav-toggle{ display:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding-top:110px;
+    padding-bottom:80px;
+    position:relative;
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 12% 20%, rgba(255,107,74,0.28) 0%, transparent 42%),
+      radial-gradient(circle at 88% 15%, rgba(242,164,68,0.30) 0%, transparent 45%),
+      radial-gradient(circle at 45% 95%, rgba(15,82,87,0.20) 0%, transparent 50%),
+      var(--paper);
+    background-size:160% 160%, 160% 160%, 160% 160%, 100% 100%;
+    animation:meshshift 16s ease-in-out infinite;
+  }
+  .hero .wrap{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:56px; align-items:center; position:relative; z-index:2;}
+  .atom-deco{
+    position:absolute;
+    border-radius:50%;
+    pointer-events:none;
+    z-index:1;
+  }
+  .atom-deco.a1{ width:120px; height:120px; top:8%; left:4%; border:2px solid rgba(15,82,87,0.25); animation:drift 9s ease-in-out infinite;}
+  .atom-deco.a1::after{ content:''; position:absolute; inset:22px; border-radius:50%; border:2px solid rgba(255,107,74,0.35); transform:rotate(35deg);}
+  .atom-deco.a2{ width:70px; height:70px; top:62%; left:12%; background:rgba(242,164,68,0.35); animation:drift-rev 11s ease-in-out infinite;}
+  .atom-deco.a3{ width:16px; height:16px; top:20%; left:38%; background:var(--coral); opacity:0.55; animation:drift 7s ease-in-out infinite;}
+  .atom-deco.a4{ width:180px; height:180px; top:-6%; right:6%; border:2px dashed rgba(15,82,87,0.2); animation:drift-rev 14s ease-in-out infinite;}
+  .atom-deco.a5{ width:12px; height:12px; bottom:10%; right:22%; background:var(--teal-deep); opacity:0.5; animation:drift 8s ease-in-out infinite;}
+  .atom-deco.bond{
+    border-radius:0; height:2px; background:rgba(15,82,87,0.18);
+  }
+  .atom-deco.b1{ width:140px; top:34%; left:2%; transform:rotate(18deg); animation:drift-rev 12s ease-in-out infinite;}
+  .atom-deco.b2{ width:100px; top:76%; right:8%; transform:rotate(-24deg); animation:drift 10s ease-in-out infinite;}
+  @media (prefers-reduced-motion: reduce){
+    .hero{ animation:none;}
+    .atom-deco{ animation:none !important;}
+  }
+  .hero-copy h1{ font-size:clamp(2.4rem, 5vw, 3.6rem); line-height:1.05; margin:14px 0 20px;}
+  .hero-copy h1 em{ font-style:italic; color:var(--coral);}
+  .hero-copy p{ font-size:1.08rem; max-width:46ch; color:#3d4a53;}
+  .hero-cta{ display:flex; gap:14px; margin-top:32px; flex-wrap:wrap;}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:13px 24px; border-radius:999px;
+    font-weight:600; font-size:0.95rem; text-decoration:none;
+    transition:transform 0.18s ease, box-shadow 0.18s ease;
+    border:2px solid transparent;
+  }
+  .btn-primary{ background:var(--coral); color:#fff; box-shadow:0 8px 20px -8px rgba(255,107,74,0.6);}
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 12px 24px -8px rgba(255,107,74,0.7);}
+  .btn-ghost{ background:transparent; border-color:var(--teal-deep); color:var(--teal-deep);}
+  .btn-ghost:hover{ background:var(--teal-deep); color:#fff; transform:translateY(-2px);}
+
+  /* Element-card signature motif */
+  .element-card{
+    font-family:'Space Mono', monospace;
+    background:#fff;
+    border:2px solid var(--teal-deep);
+    border-radius:14px;
+    padding:14px 16px;
+    width:118px;
+    position:relative;
+    box-shadow:5px 5px 0 var(--amber);
+  }
+  .element-card .num{ font-size:0.65rem; color:var(--coral); font-weight:700;}
+  .element-card .sym{ font-size:2.1rem; font-weight:700; color:var(--teal-ink); line-height:1;}
+  .element-card .name{ font-size:0.62rem; letter-spacing:0.04em; text-transform:uppercase; color:#5a6a72; margin-top:4px;}
+
+  .hero-visual{ display:flex; flex-direction:column; align-items:center; gap:18px; position:relative;}
+  .gpa-badge{
+    transform:rotate(-4deg);
+  }
+  .hero-visual .element-card:nth-child(2){ transform:rotate(3deg) translateX(30px); }
+
+  /* ---------- SECTION HEADERS ---------- */
+  .sec-head{ margin-bottom:44px; max-width:60ch;}
+  .sec-head h2{ font-size:clamp(1.7rem, 3.4vw, 2.3rem); margin-top:8px;}
+
+  /* ---------- JOURNEY (real chronology, numbering justified) ---------- */
+  .journey{ background:var(--teal-deep); color:#eef6f4;}
+  .journey h2, .journey .eyebrow{ color:#fff;}
+  .journey .eyebrow{ color:var(--amber);}
+  .path{ position:relative; padding-left:34px; margin-top:40px;}
+  .path::before{
+    content:''; position:absolute; left:9px; top:6px; bottom:6px; width:2px;
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.4) 0 6px, transparent 6px 12px);
+  }
+  .step{ position:relative; padding-bottom:38px;}
+  .step:last-child{ padding-bottom:0;}
+  .step::before{
+    content:attr(data-step);
+    position:absolute; left:-34px; top:0;
+    width:20px; height:20px; border-radius:50%;
+    background:var(--coral); color:#fff;
+    font-family:'Space Mono', monospace; font-size:0.68rem;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:700;
+  }
+  .step h3{ color:#fff; font-size:1.15rem; margin-bottom:4px;}
+  .step p{ color:#cfe4df; font-size:0.96rem; max-width:52ch;}
+
+  /* ---------- PHILOSOPHY ---------- */
+  .philosophy .wrap{ display:grid; grid-template-columns:1fr 1fr; gap:56px; align-items:start;}
+  .quote-block{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:1.5rem;
+    color:var(--teal-ink);
+    border-left:3px solid var(--coral);
+    padding-left:24px;
+  }
+  .pillars{ display:flex; flex-direction:column; gap:20px;}
+  .pillar{ display:flex; gap:14px;}
+  .pillar-mark{
+    font-family:'Space Mono', monospace; font-weight:700; color:var(--coral);
+    font-size:0.85rem; flex-shrink:0; padding-top:3px;
+  }
+  .pillar h3{ font-size:1.05rem; margin-bottom:2px;}
+  .pillar p{ font-size:0.93rem; color:#4b5960;}
+
+  /* ---------- SUBJECTS (periodic cards) ---------- */
+  .subjects{ background:var(--mint);}
+  .table-row{ display:flex; gap:20px; flex-wrap:wrap; margin-top:36px;}
+  .subj-card{
+    background:#fff; border-radius:16px; padding:26px;
+    flex:1 1 220px; border:1px solid var(--line);
+    transition:transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .subj-card:hover{ transform:translateY(-4px); box-shadow:0 16px 30px -18px rgba(15,82,87,0.35);}
+  .subj-card .tag{
+    display:inline-block; font-family:'Space Mono', monospace; font-size:0.68rem;
+    background:var(--teal-deep); color:#fff; padding:3px 9px; border-radius:6px; margin-bottom:14px;
+  }
+  .subj-card h3{ font-size:1.2rem; margin-bottom:6px;}
+  .subj-card p{ font-size:0.9rem; color:#4b5960;}
+  .grade-pills{ display:flex; gap:6px; margin-top:14px; flex-wrap:wrap;}
+  .grade-pills span{
+    font-family:'Space Mono', monospace; font-size:0.7rem;
+    border:1px solid var(--teal-deep); color:var(--teal-deep);
+    border-radius:999px; padding:2px 10px;
+  }
+
+  /* ---------- ACHIEVEMENTS / EXPERIENCE ---------- */
+  .stat-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:44px;}
+  .stat{
+    background:#fff; border:1px solid var(--line); border-radius:16px; padding:28px 22px;
+    text-align:left;
+  }
+  .stat .big{ font-family:'Fraunces', serif; font-size:2.4rem; color:var(--coral); font-weight:700; line-height:1;}
+  .stat .label{ font-size:0.85rem; color:#4b5960; margin-top:8px;}
+  .exp-note{
+    margin-top:36px; background:var(--teal-deep); color:#eef6f4; border-radius:16px;
+    padding:28px 32px; display:flex; gap:18px; align-items:flex-start;
+  }
+  .exp-note .mark{ font-family:'Fraunces', serif; font-size:2rem; color:var(--amber); line-height:1;}
+  .exp-note p{ font-size:0.98rem; color:#dcefe9;}
+
+  /* ---------- CONTACT ---------- */
+  .contact{ background:var(--charcoal); color:#f4efe4;}
+  .contact h2{ color:#fff;}
+  .contact .eyebrow{ color:var(--amber);}
+  .contact .wrap{ display:grid; grid-template-columns:1.2fr 1fr; gap:56px; align-items:center;}
+  .contact p.lead{ color:#cfd6da; max-width:44ch; margin-top:10px;}
+  .contact-list{ list-style:none; margin-top:28px; display:flex; flex-direction:column; gap:14px;}
+  .contact-list li{ display:flex; align-items:center; gap:12px; font-size:0.98rem;}
+  .contact-list .ic{
+    width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,0.08);
+    display:flex; align-items:center; justify-content:center; font-family:'Space Mono', monospace;
+    color:var(--amber); font-size:0.8rem; flex-shrink:0;
+  }
+  .contact-card{
+    background:#fff; color:var(--charcoal); border-radius:20px; padding:32px;
+    box-shadow:10px 10px 0 var(--coral);
+  }
+  .contact-card h3{ font-size:1.25rem; margin-bottom:8px;}
+  .contact-card p{ font-size:0.92rem; color:#4b5960; margin-bottom:22px;}
+
+  footer{ padding:32px 0; text-align:center; font-size:0.82rem; color:#8a9198; background:var(--charcoal);}
+  footer .wrap{ border-top:1px solid rgba(255,255,255,0.08); padding-top:24px;}
+
+  @media (max-width:820px){
+    .hero .wrap, .philosophy .wrap, .contact .wrap{ grid-template-columns:1fr;}
+    .stat-row{ grid-template-columns:1fr 1fr;}
+    nav ul{ display:none; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">Muqadis<span>.</span>Kanwal</div>
+    <ul>
+      <li><a href="#about">Journey</a></li>
+      <li><a href="#philosophy">Philosophy</a></li>
+      <li><a href="#subjects">Subjects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="atom-deco a1" aria-hidden="true"></div>
+  <div class="atom-deco a2" aria-hidden="true"></div>
+  <div class="atom-deco a3" aria-hidden="true"></div>
+  <div class="atom-deco a4" aria-hidden="true"></div>
+  <div class="atom-deco a5" aria-hidden="true"></div>
+  <div class="atom-deco bond b1" aria-hidden="true"></div>
+  <div class="atom-deco bond b2" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="eyebrow">Chemistry &amp; Biology Tutor · Grades 9–12</span>
+      <h1>Making chemistry and biology finally <em>make sense.</em></h1>
+      <p>I'm Muqadis Kanwal, a BS Chemistry student who has walked the exact path your child is on now — matric, FSc pre-medical, and beyond. I teach both online and in person, with patience, honesty, and a genuine love for the subject.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://wa.me/923165207296" target="_blank" rel="noopener">Message on WhatsApp</a>
+        <a class="btn btn-ghost" href="#subjects">See what I teach</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="element-card gpa-badge">
+        <div class="num">GPA</div>
+        <div class="sym">3.79</div>
+        <div class="name">Current CGPA</div>
+      </div>
+      <div class="element-card">
+        <div class="num">09–12</div>
+        <div class="sym">Ch·Bi</div>
+        <div class="name">Chemistry &amp; Biology</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="journey" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">My Path</span>
+      <h2>The same road, walked recently</h2>
+    </div>
+    <div class="path">
+      <div class="step" data-step="1">
+        <h3>Matriculation — Biology Group</h3>
+        <p>Built my foundation in biology, where the fascination with living systems first took hold.</p>
+      </div>
+      <div class="step" data-step="2">
+        <h3>FSc Pre-Medical</h3>
+        <p>Deepened my grip on biology and chemistry, studying at the level every 9th–12th grade student is working through right now.</p>
+      </div>
+      <div class="step" data-step="3">
+        <h3>BS Chemistry — 3rd Semester (Current)</h3>
+        <p>Currently maintaining a 3.79 GPA while specialising further in chemistry at the university level.</p>
+      </div>
+      <div class="step" data-step="4">
+        <h3>Private Home Tutoring — Since Class 10</h3>
+        <p>Started teaching students at home from my own 10th class onward, and haven't stopped since.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="philosophy" id="philosophy">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Teaching Philosophy</span>
+      <p class="quote-block">Every student can understand chemistry and biology — they just need someone to slow down and explain it with honesty and care.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-mark">01</div>
+        <div>
+          <h3>Taught with honor</h3>
+          <p>I hold myself accountable to every student and parent who trusts me with their child's grades.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-mark">02</div>
+        <div>
+          <h3>Taught with dedication</h3>
+          <p>Home tuition means real, consistent one-on-one time — not a rushed hour once a week.</p>
+        </div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-mark">03</div>
+        <div>
+          <h3>Taught from experience</h3>
+          <p>I recently sat the same exams. I know exactly where students get stuck, and why.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="subjects" id="subjects">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">What I Teach</span>
+      <h2>Chemistry &amp; Biology, grades 9 through 12</h2>
+    </div>
+    <div class="table-row">
+      <div class="subj-card">
+        <span class="tag">Ch</span>
+        <h3>Chemistry</h3>
+        <p>Organic, inorganic, and physical chemistry fundamentals — built for board-exam clarity and real understanding.</p>
+        <div class="grade-pills"><span>Class 9</span><span>Class 10</span><span>Class 11</span><span>Class 12</span></div>
+      </div>
+      <div class="subj-card">
+        <span class="tag">Bi</span>
+        <h3>Biology</h3>
+        <p>From cell structure to human physiology, taught the way I learned it best — through pre-medical level depth.</p>
+        <div class="grade-pills"><span>Class 9</span><span>Class 10</span><span>Class 11</span><span>Class 12</span></div>
+      </div>
+      <div class="subj-card">
+        <span class="tag">Online &amp; In-Person</span>
+        <h3>Flexible Tutoring</h3>
+        <p>One-on-one sessions, either at the student's home or online via video call — same focus, same consistency.</p>
+        <div class="grade-pills"><span>Flexible schedule</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Experience &amp; Achievements</span>
+      <h2>Where I stand today</h2>
+    </div>
+    <div class="stat-row">
+      <div class="stat">
+        <div class="big">3.79</div>
+        <div class="label">Current GPA, BS Chemistry</div>
+      </div>
+      <div class="stat">
+        <div class="big">10th+</div>
+        <div class="label">Tutoring since class 10</div>
+      </div>
+      <div class="stat">
+        <div class="big">1:1</div>
+        <div class="label">Online &amp; in-person tuition</div>
+      </div>
+    </div>
+    <div class="exp-note">
+      <div class="mark">&ldquo;</div>
+      <p>I've taught private students from home since my own 10th class — and I bring that same hands-on, dedicated approach to every session today, backed by a strong academic record and a real interest in teaching.</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Get In Touch</span>
+      <h2>Let's start the next lesson.</h2>
+      <p class="lead">Online and in-person tuition for chemistry and biology, grades 9–12. Reach out and let's talk about your child's needs.</p>
+      <ul class="contact-list">
+        <li><span class="ic">@</span> muqadiskanwal3@gmail.com</li>
+        <li><span class="ic">☎</span> +92 316 5207296</li>
+        <li><span class="ic">◎</span> Online &amp; in-person tutoring</li>
+      </ul>
+    </div>
+    <div class="contact-card">
+      <h3>Book a session</h3>
+      <p>The fastest way to reach me is WhatsApp — message anytime to discuss subjects, timing, and whether you'd like online or in-person sessions.</p>
+      <a class="btn btn-primary" href="https://wa.me/923165207296" target="_blank" rel="noopener">Chat on WhatsApp →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Muqadis Kanwal — Chemistry &amp; Biology Tutor · Grades 9–12</div>
+</footer>
+
+</body>
+</html>
